@@ -57,9 +57,9 @@ insertar_resultado('2023-09-30', '11:00:00', 26.0)
 insertar_resultado('2023-10-10', '12:00:00', 25.7)
 insertar_resultado('2023-10-05', '12:00:00', 27.9)
 insertar_resultado('2023-10-03', '12:00:00', 29.8)
-insertar_resultado('2023-10-02', '12:00:00', 23.2)
+insertar_resultado('2023-10-04', '12:00:00', 23.2)
 insertar_resultado('2023-10-02', '12:00:00', 28.2)
-insertar_resultado('2023-10-02', '12:00:00', 22.2)
+insertar_resultado('2023-10-06', '19:00:00', 22.2)
 insertar_resultado('2023-10-02', '12:00:00', 26.2)
 insertar_resultado('2023-09-30', '13:15:00', 28.2)
 ver_resultados()
@@ -68,9 +68,9 @@ try:
     conexion = sqlite3.connect('base_invernadero.db')
     cursor = conexion.cursor()
 
-    cursor.execute("SELECT temperatura FROM resultados WHERE fecha = '2023-10-01'")
+    cursor.execute("SELECT temperatura FROM resultados WHERE fecha = '2023-10-06'")
 
-    results = cursor.fetchone()
+    results = cursor.fetchmany()
     for row in results:
         print(row)
 
