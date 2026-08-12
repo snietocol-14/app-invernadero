@@ -22,7 +22,7 @@ def insertar_resultado(fecha, hora, temperatura):
         conexion = sqlite3.connect('base_invernadero.db', detect_types=sqlite3.PARSE_DECLTYPES)
         cursor = conexion.cursor()
 
-        cursor.execute(f"INSERT INTO resultados (fecha, hora, temperatura) VALUES ({fecha}, {hora}, {temperatura})")
+        cursor.execute(f"INSERT INTO resultados (fecha, hora, temperatura) VALUES (?, ?, ?)",(fecha, hora, temperatura))
         conexion.commit()
         print(f'Se insertó el nuevo resultado exitosamente')
 
@@ -70,7 +70,7 @@ try:
 
     cursor.execute("SELECT temperatura FROM resultados WHERE fecha = '2023-10-06'")
 
-    results = cursor.fetchmany()
+    results = cursor.fetchall()
     for row in results:
         print(row)
 
