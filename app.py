@@ -24,7 +24,6 @@ def insertar_resultado(fecha, hora, temperatura):
 
         cursor.execute(f"INSERT INTO resultados (fecha, hora, temperatura) VALUES (?, ?, ?)",(fecha, hora, temperatura))
         conexion.commit()
-        print(f'Se insertó el nuevo resultado exitosamente')
 
     except sqlite3.Error as e:
         print(f'Se produjo un error: {e}')
@@ -41,6 +40,7 @@ def ver_resultados():
         cursor.execute('SELECT * FROM resultados')
 
         results = cursor.fetchall()
+        print(f'Resultados insertados:')
         for row in results:
             print(row)
 
@@ -64,6 +64,9 @@ insertar_resultado('2023-10-02', '12:00:00', 26.2)
 insertar_resultado('2023-09-30', '13:15:00', 28.2)
 ver_resultados()
 
+fecha_inicio = '2023-10-02'
+fecha_fin = '2023-10-06'
+
 try:
     conexion = sqlite3.connect('base_invernadero.db')
     cursor = conexion.cursor()
@@ -71,8 +74,83 @@ try:
     cursor.execute("SELECT temperatura FROM resultados WHERE fecha = '2023-10-06'")
 
     results = cursor.fetchall()
+    print(f'Temperaturas registradas el 2023-10-06:')
     for row in results:
         print(row)
+
+except sqlite3.Error as e:
+    print(f'Se produjo un error: {e}')
+
+finally:
+    conexion.close()
+
+
+try:
+    conexion = sqlite3.connect('base_invernadero.db')
+    cursor = conexion.cursor()
+
+    cursor.execute(
+        "SELECT temperatura FROM resultados WHERE fecha BETWEEN '2023-10-02' AND '2023-10-06' ORDER BY fecha, hora")
+
+    results = cursor.fetchall()
+    print(f'Temperaturas entre 2023-10-02 y 2023-10-06:')
+    for row in results:
+        print(row)
+
+except sqlite3.Error as e:
+    print(f'Se produjo un error: {e}')
+
+finally:
+    conexion.close()
+
+
+try:
+    conexion = sqlite3.connect('base_invernadero.db')
+    cursor = conexion.cursor()
+
+    cursor.execute(
+        "SELECT fecha, hora, temperatura FROM resultados WHERE temperatura > 27.0 ORDER BY fecha, hora")
+
+    results = cursor.fetchall()
+    print('Temperaturas mayores a 27.0:')
+    for row in results:
+        print(row)
+
+except sqlite3.Error as e:
+    print(f'Se produjo un error: {e}')
+
+finally:
+    conexion.close()
+
+try:
+    conexion = sqlite3.connect('base_invernadero.db')
+    cursor = conexion.cursor()
+
+    cursor.execute(
+        "SELECT fecha, hora, temperatura FROM resultados WHERE temperatura < 27.0 ORDER BY fecha, hora")
+
+    results = cursor.fetchall()
+    print('Temperaturas menores a 27.0:')
+    for row in results:
+        print(row)
+
+except sqlite3.Error as e:
+    print(f'Se produjo un error: {e}')
+
+finally:
+    conexion.close()
+
+try:
+    conexion = sqlite3.connect('base_invernadero.db')
+    cursor = conexion.cursor()
+
+    cursor.execute(
+        "SELECT AVG(temperatura) FROM resultados WHERE fecha BETWEEN '2023-10-02' AND '2023-10-06' ORDER BY fecha, hora")
+
+    results = cursor.fetchall()
+    print(f'Temperatura promedio entre 2023-10-02 y 2023-10-06:')
+    for row in results:
+        print(f'{row[0]:.2f}')
 
 except sqlite3.Error as e:
     print(f'Se produjo un error: {e}')
